@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block title %}Solar Packages | Zentrix Energy{% endblock %}
+
+{% block content %}
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+        <h1 class="text-4xl font-extrabold text-zentrix-dark">Compare Zentrix Solar Packages</h1>
+        <p class="text-slate-600 mt-3">Transparent pricing with zero hidden charges. Choose weekly or monthly flexibility.</p>
+    </div>
+
+    <div class="grid lg:grid-cols-3 gap-8">
+        {% for pkg in packages %}
+        <div class="bg-white rounded-2xl p-8 border border-slate-200 shadow-sm flex flex-col">
+            <div class="flex justify-between items-center mb-3">
+                <h2 class="text-2xl font-extrabold text-zentrix-dark">{{ pkg.name }}</h2>
+                <span class="bg-emerald-100 text-zentrix-primary font-bold text-sm px-3 py-1 rounded-lg">{{ pkg.capacity }}</span>
+            </div>
+            <p class="text-sm text-slate-600 mb-6">{{ pkg.description }}</p>
+
+            <div class="bg-slate-50 p-4 rounded-xl mb-6">
+                <p class="text-xs text-slate-500 uppercase">Connection Fee</p>
+                <p class="text-3xl font-extrabold text-zentrix-dark mb-3">{{ pkg.connection_fee }}</p>
+                <p class="text-sm text-slate-700">Weekly: <strong>{{ pkg.weekly_plan }}</strong></p>
+                <p class="text-sm text-slate-700">28-Day Plan: <strong>{{ pkg.monthly_plan }}</strong></p>
+            </div>
+
+            <ul class="space-y-2 text-sm text-slate-700 mb-8 flex-grow">
+                {% for item in pkg.appliances %}
+                <li>✓ {{ item }}</li>
+                {% endfor %}
+            </ul>
+
+            <a href="{{ url_for('main.contact') }}?package={{ pkg.name }}" class="w-full text-center bg-slate-900 text-white font-semibold py-3 rounded-xl hover:bg-slate-700 transition">
+                Select {{ pkg.name }}
+            </a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

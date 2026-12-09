@@ -1,0 +1,177 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="bg-zentrix-dark text-white relative overflow-hidden bg-cover bg-center bg-no-repeat" style="background-image: url('{{ url_for('static',filename='images/panels.png') }}');">
+    <div class="absolute inset-0 bg-slate-900/80"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-28 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+            <span class="inline-block bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 text-xs font-semibold px-3 py-1 rounded-full mb-5">
+                24/7 UNINTERRUPTED SOLAR ENERGY
+            </span>
+            <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+                Retire Your Generator. <span class="text-zentrix-accent">Go Solar Today.</span>
+            </h1>
+            <p class="text-lg text-slate-300 mb-8 max-w-xl">
+                Join 1,500+ homes and businesses powered by clean, silent, and affordable Zentrix solar systems with flexible payment plans.
+            </p>
+            <div class="flex flex-wrap gap-4">
+                <a href="{{ url_for('main.packages')}}" class="bg-zentrix-primary hover:bg-emerald-600 text-white font-semibold px-6 py-3.5 rounded-xl shadow-lg transition">
+                    View Packages
+                </a>
+                <a href="{{ url_for('main.calculator') }}" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-semibold px-6 py-3.5 rounded-xl transition">
+                    Calculate Savings
+                </a>
+            </div>
+        </div>
+
+        <!-- Hero Visual Card -->
+        <div class="bg-slate-800/60 border border-slate-700 rounded-2xl p-8 backdrop-blur">
+            <div class="flex items-center justify-between border-b border-slate-700 pb-4 mb-6">
+                <div>
+                    <p class="text-xs text-slate-400 uppercase">Live System Status</p>
+                    <p class="text-lg font-bold text-white">Zentrix Hybrid 2KW Inverter</p>
+                </div>
+                <span class="px-3 py-1 bg-emerald-500/20 text-emerald-400 text-xs font-bold rounded-full">● ONLINE</span>
+            </div>
+            <div class="grid grid-cols-2 gap-4 text-center">
+                <div class="bg-slate-900/80 p-4 rounded-xl">
+                    <p class="text-xs text-slate-400">Generator Fuel Saved</p>
+                    <p class="text-2xl font-extrabold text-zentrix-accent mt-1">₦145,000/mo</p>
+                </div>
+                <div class="bg-slate-900/80 p-4 rounded-xl">
+                    <p class="text-xs text-slate-400">Noise Level</p>
+                    <p class="text-2xl font-extrabold text-emerald-400 mt-1">0 dB Silent</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Trust Metrics Strip -->
+    <div class="bg-slate-900/90 border-t border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-3 gap-6 text-center">
+            <div>
+                <p class="text-3xl sm:text-4xl font-extrabold text-white">28+</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">States Served</p>
+            </div>
+            <div>
+                <p class="text-3xl sm:text-4xl font-extrabold text-zentrix-accent">2,500+</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">kW Deployed</p>
+            </div>
+            <div>
+                <p class="text-3xl sm:text-4xl font-extrabold text-emerald-400">1,500+</p>
+                <p class="text-xs sm:text-sm text-slate-400 mt-1">Happy Customers</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Why Go Solar -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl font-extrabold text-zentrix-dark">Why Switch to Zentrix?</h2>
+        <p class="text-slate-600 mt-3">Engineered for reliability, affordability, and zero maintenance headaches.</p>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-zentrix-primary flex items-center justify-center font-bold text-xl mb-4">₦</div>
+            <h3 class="font-bold text-lg text-zentrix-dark mb-2">Save Money</h3>
+            <p class="text-sm text-slate-600">Eliminate daily petrol and diesel costs and slash your monthly energy spend.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center font-bold text-xl mb-4">🔇</div>
+            <h3 class="font-bold text-lg text-zentrix-dark mb-2">Zero Noise</h3>
+            <p class="text-sm text-slate-600">Enjoy 24/7 silent power without generator vibration or neighborhood disturbance.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-sky-100 text-sky-600 flex items-center justify-center font-bold text-xl mb-4">🌿</div>
+            <h3 class="font-bold text-lg text-zentrix-dark mb-2">Clean Energy</h3>
+            <p class="text-sm text-slate-600">Zero carbon monoxide or toxic fumes. Protect your family's health and air quality.</p>
+        </div>
+        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
+            <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center font-bold text-xl mb-4">⚡</div>
+            <h3 class="font-bold text-lg text-zentrix-dark mb-2">24hr Power</h3>
+            <p class="text-sm text-slate-600">High-capacity lithium battery storage keeps your home running day and night.</p>
+        </div>
+    </div>
+</section>
+
+<!-- Popular Packages -->
+<section id="packages" class="bg-slate-100 py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14">
+            <h2 class="text-3xl font-extrabold text-zentrix-dark">Popular Solar Packages</h2>
+            <p class="text-slate-600 mt-3">Flexible connection fees with convenient weekly or 28-day payment plans.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-3 gap-8">
+            {% for pkg in packages %}
+            <div class="bg-white rounded-2xl p-8 border {% if pkg.popular %}border-zentrix-primary ring-2 ring-zentrix-primary/20 shadow-xl relative{% else %}border-slate-200 shadow-sm{% endif %} flex flex-col">
+                {% if pkg.popular %}
+                <span class="absolute -top-3.5 right-6 bg-slate-900 text-white text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                    Most Popular
+                </span>
+                {% endif %}
+
+                <div class="flex justify-between items-baseline mb-4">
+                    <h3 class="text-xl font-extrabold text-zentrix-dark">{{ pkg.name }}</h3>
+                    <span class="text-sm font-bold bg-slate-100 text-zentrix-dark px-3 py-1 rounded-lg">{{ pkg.capacity }}</span>
+                </div>
+
+                <div class="mb-6 pb-6 border-b border-slate-100">
+                    <p class="text-3xl font-extrabold text-zentrix-dark">{{ pkg.connection_fee }}</p>
+                    <p class="text-xs text-slate-500 mt-1">Initial Connection Fee</p>
+                    <div class="mt-4 space-y-1 text-sm text-slate-700 bg-slate-50 p-3 rounded-xl">
+                        <p><span class="font-bold text-zentrix-primary">{{ pkg.weekly_plan }}</span> / 7 days</p>
+                        <p><span class="font-bold text-zentrix-dark">{{ pkg.monthly_plan }}</span> / 28 days</p>
+                    </div>
+                </div>
+
+                <div class="flex-grow mb-8">
+                    <p class="text-xs font-bold uppercase text-slate-400 mb-3">What It Powers</p>
+                    <ul class="space-y-2.5 text-sm text-slate-700">
+                        {% for item in pkg.appliances %}
+                        <li class="flex items-center gap-2">
+                            <span class="text-zentrix-primary font-bold">✓</span> {{ item }}
+                        </li>
+                        {% endfor %}
+                    </ul>
+                </div>
+
+                <a href="{{ url_for('main.contact') }}?package={{ pkg.name }}" class="w-full text-center py-3 rounded-xl font-semibold transition {% if pkg.popular %}bg-slate-900 text-white hover:bg-slate-700{% else %}bg-zentrix-dark text-white hover:bg-slate-800{% endif %}">
+                    Get Started
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</section>
+
+<!-- 4 Steps Process -->
+<section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+        <h2 class="text-3xl font-extrabold text-zentrix-dark">Get Started in 4 Simple Steps</h2>
+    </div>
+
+    <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8">
+        {% set steps = [
+            ("1", "Contact Us", "Call or request a quote online to discuss your household energy needs."),
+            ("2", "Energy Audit", "Our engineers assess your appliances and roof space for optimal sizing."),
+            ("3", "Fast Installation", "Certified technicians install your solar array in as little as 48 hours."),
+            ("4", "Power On", "Flip the switch and enjoy uninterrupted, silent 24/7 solar electricity.")
+        ] %}
+        {% for num, title, desc in steps %}
+        <div class="relative bg-white p-6 rounded-2xl border border-slate-200">
+            <div class="w-10 h-10 rounded-full bg-slate-900 text-zentrix-accent font-extrabold flex items-center justify-center mb-4">
+                {{ num }}
+            </div>
+            <h3 class="font-bold text-lg text-zentrix-dark mb-2">{{ title }}</h3>
+            <p class="text-sm text-slate-600">{{ desc }}</p>
+        </div>
+        {% endfor %}
+        {% endblock %}
+    </div>
+</section>
+

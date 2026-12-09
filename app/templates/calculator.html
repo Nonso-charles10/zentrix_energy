@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Solar Load Calculator | Zentrix Energy{% endblock %}
+
+{% block content %}
+<section class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
+    <div class="text-center mb-10">
+        <h1 class="text-3xl sm:text-4xl font-extrabold text-zentrix-dark">Zentrix Solar Load Calculator</h1>
+        <p class="text-slate-600 mt-2">Select your appliances below to calculate your total wattage and recommended package.</p>
+    </div>
+
+    <div class="grid md:grid-cols-3 gap-8">
+        <!-- Appliance Controls -->
+        <div class="md:col-span-2 bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm space-y-5" id="appliance-list">
+            <!-- Populated by calculator.js -->
+        </div>
+
+        <!-- Live Summary Box -->
+        <div class="bg-zentrix-dark text-white p-6 sm:p-8 rounded-2xl h-fit sticky top-24">
+            <p class="text-xs uppercase text-slate-400 font-semibold">Estimated Total Load</p>
+            <p class="text-4xl font-extrabold text-zentrix-accent mt-1"><span id="total-watts">0</span> W</p>
+
+            <div class="my-6 pt-6 border-t border-slate-700">
+                <p class="text-xs uppercase text-slate-400 font-semibold mb-1">Recommended System</p>
+                <p class="text-xl font-bold text-emerald-400" id="recommended-pkg">Zentrix Lite (1KW)</p>
+                <p class="text-xs text-slate-400 mt-2" id="pkg-note">Comfortable for basic lighting, fans, and entertainment.</p>
+            </div>
+
+            <a id="book-pkg-btn" href="{{ url_for('main.contact') }}?package=Zentrix Lite" class="block w-full text-center bg-emerald-600 hover:bg-emerald-500 hover hover:-translate-y-0.5 hover:shadow-lg hover:shadow-emerald-600/30 active:translate-y-0 text-base font-bold py-3.5 px-6 rounded-xl transition-all duration-200">
+                Request This Package
+            </a>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block scripts %}
+<script src="{{ url_for('static', filename='js/calculator.js') }}"></script>
+{% endblock %}
